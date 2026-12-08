@@ -25,6 +25,10 @@ docker exec -it Quven /app/Quven.Local.Server account link
 
 Hardware transcoding needs the Docker Compose files published on [quven.tv](https://quven.tv).
 
+## Licence
+
+The MIT licence in `LICENSE` covers the files of this repository. Quven itself is proprietary software under its own agreement.
+
 ## Support
 
 Questions go to the [support thread](https://forums.unraid.net/topic/200728-support-quven-server/) on the Unraid forum, or to info@quven.tv.
