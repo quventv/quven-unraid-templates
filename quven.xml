@@ -9,49 +9,42 @@
   <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/200728-support-quven-server/</Support>
   <Project>https://quven.tv</Project>
-  <Overview>
-    Quven is a self-hosted media server for films, TV shows and documentaries, with native desktop,
-    Android, Apple and television clients rather than a browser-only interface.
+  <Overview>Quven is a self-hosted media server for films, series, documentaries, music, books, audiobooks and live television. Its applications for Windows, macOS, Android, iPhone, iPad and televisions are native: a file the device can open plays exactly as it is, and the server converts only what the device cannot.
 
-    The container is the Server-only lane: it scans the media you mount, matches it against the
-    metadata providers and streams it, either direct or through HLS when the client needs it.
+This container is the server alone. It reads the folders you mount, identifies what they hold and serves it to the applications on your network. It has no page to open in a browser.
 
-    Two things differ from most containers in Community Applications, both on purpose.
+**Getting started**
 
-    The server runs as UID/GID 10001 on a read-only root filesystem with every capability dropped, so
-    the appdata directory has to belong to that user before the first start. From a terminal:
+1. Set Media to the share that holds your library, then apply the template. The server runs as 99:100, the user Unraid gives to shares and to appdata, so there are no permissions to change.
 
-    mkdir -p /mnt/user/appdata/quven &amp;&amp; chown -R 10001:10001 /mnt/user/appdata/quven
+2. Open the console of the container and link the server to your Quven Account, which the applications use to sign in:
 
-    The media share is mounted read-write so the subtitles Quven generates land beside the film,
-    which needs the share writable by uid 10001. Set the mode to read-only if you would rather the
-    server never wrote there; a scan writes nothing either way, and a request to delete a title
-    with its files is then refused.
+   `/app/Quven.Local.Server account link`
 
-    Host networking is used because the server answers LAN discovery from the native clients, on port
-    5181. There is no page to open in a browser here. Quven's clients are native, and app.quven.tv
-    reaches a linked server through the managed relay rather than through this port.
+   Open the address it prints and approve the server.
 
-    Once the container is up, link it to your Quven Account, which is what lets a client sign in:
+3. Install the Quven application on a Windows or macOS computer in the same network, sign in and add your libraries. Your share appears there as /media. With Pro, libraries can also be added from app.quven.tv.
 
-    docker exec -it Quven /app/Quven.Local.Server account link
+**Good to know**
 
-    Open the URL it prints, approve the server, and the clients on your network will find it.
+Host networking lets the applications find the server without an address. The server listens on port 5181.
 
-    The Repository follows the latest tag, so each new Quven release reaches the server when you
-    update the container from the Docker tab. Keep it on latest, because a version number written
-    there holds the server on that release and no later correction reaches it.
+The media share is mounted read-write, because the subtitles Quven generates are written beside the film. If you set it to read-only, they are kept in appdata instead, and the server refuses to delete a title together with its files.
 
-    Hardware transcoding is not offered here. The server runs unprivileged, so a render node alone is
-    not enough: it also needs the host's render and video group IDs, which are specific to your
-    machine and which this template cannot guess. Use the Docker Compose bundle on quven.tv for a
-    VA-API, NVIDIA or Raspberry Pi setup.
+Keep Repository on the latest tag. Each release then arrives when you update the container from the Docker tab.
+
+This template transcodes on the processor. For Intel, AMD or NVIDIA graphics, use the Docker Compose files described at https://quven.tv/guides/docker-media-server.
   </Overview>
-  <Category>MediaApp:Video MediaServer:Video</Category>
+  <Category>MediaServer:Video MediaServer:Music MediaServer:Books</Category>
   <WebUI/>
   <TemplateURL>https://raw.githubusercontent.com/quventv/quven-unraid-templates/main/quven.xml</TemplateURL>
-  <Icon>https://quven.tv/logo.png</Icon>
-  <ExtraParams>--init --read-only --cap-drop=ALL --security-opt=no-new-privileges:true --user=10001:10001 --tmpfs=/tmp:mode=1777,size=4g --stop-timeout=45</ExtraParams>
+  <Icon>https://raw.githubusercontent.com/quventv/quven-unraid-templates/main/icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/quventv/quven-unraid-templates/main/screenshots/home.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/quventv/quven-unraid-templates/main/screenshots/films.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/quventv/quven-unraid-templates/main/screenshots/player.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/quventv/quven-unraid-templates/main/screenshots/music.jpg</Screenshot>
+  <ExtraSearchTerms>media server films movies series music ebooks audiobooks live tv recordings</ExtraSearchTerms>
+  <ExtraParams>--init --read-only --cap-drop=ALL --security-opt=no-new-privileges:true --user=99:100 --tmpfs=/tmp:mode=1777,size=4g --stop-timeout=45</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <DateInstalled/>
@@ -63,7 +56,7 @@
     Target="/data"
     Default="/mnt/user/appdata/quven"
     Mode="rw"
-    Description="Database, configuration, artwork cache and generated subtitle assets. Must be owned by 10001:10001 before the first start."
+    Description="Database, configuration, artwork and generated subtitles."
     Type="Path"
     Display="always"
     Required="true"
@@ -71,13 +64,13 @@
   <Config
     Name="Media"
     Target="/media"
-    Default="/mnt/user/media"
+    Default=""
     Mode="rw"
-    Description="The media root Quven scans. Writable so generated subtitles land beside the film."
+    Description="The share that holds your library, for example /mnt/user/media. Libraries are added from it in the Quven application, where it appears as /media."
     Type="Path"
     Display="always"
     Required="true"
-    Mask="false">/mnt/user/media</Config>
+    Mask="false"></Config>
   <Config
     Name="ASPNETCORE_URLS"
     Target="ASPNETCORE_URLS"

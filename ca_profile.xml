@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CommunityApplications>
-  <Profile>Templates of Quven, the self-hosted media server for films, TV shows and documentaries, published by Quven Technologies S.R.L.</Profile>
-  <Icon>https://quven.tv/logo.png</Icon>
+  <Profile>Templates of Quven, the self-hosted media server for films, series, music, books and live television, published by Quven Technologies S.R.L.</Profile>
+  <Icon>https://raw.githubusercontent.com/quventv/quven-unraid-templates/main/icon.png</Icon>
   <WebPage>https://quven.tv</WebPage>
   <Forum>https://forums.unraid.net/topic/200728-support-quven-server/</Forum>
 </CommunityApplications>
