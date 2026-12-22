@@ -19,11 +19,15 @@ This container is the server alone. It reads the folders you mount, identifies w
 
 2. Open the console of the container and link the server to your Quven Account, which the applications use to sign in:
 
-   `/app/Quven.Local.Server account link`
+   `quven account link`
 
    Open the address it prints and approve the server.
 
-3. Install the Quven application on a Windows or macOS computer in the same network, sign in and add your libraries. Your share appears there as /media. With Pro, libraries can also be added from app.quven.tv.
+3. In the same console, create the libraries. The server reads the names of your files, creates a library for each kind of media it recognises and starts the first scan:
+
+   `quven library add /media`
+
+4. Install the Quven application on your devices and sign in with the same account. Libraries can also be added from the Windows or macOS application, where your share appears as /media, or from app.quven.tv with Pro.
 
 **Good to know**
 
@@ -66,7 +70,7 @@ This template transcodes on the processor. For Intel, AMD or NVIDIA graphics, us
     Target="/media"
     Default=""
     Mode="rw"
-    Description="The share that holds your library, for example /mnt/user/media. Libraries are added from it in the Quven application, where it appears as /media."
+    Description="The share that holds your library, for example /mnt/user/media. The container sees it as /media, the path the libraries are created from."
     Type="Path"
     Display="always"
     Required="true"

@@ -13,13 +13,14 @@ The Unraid template of [Quven](https://quven.tv), a self-hosted media server.
 
 The server runs as 99:100, the user Unraid gives to shares and to appdata, so no permission has to be changed before the first start. An installation made with the earlier template keeps the user 10001:10001 and its appdata folder: leave both as they are.
 
-The server uses host networking and listens on port 5181. After the first start, open the console of the container and link the server to your Quven Account:
+The server uses host networking and listens on port 5181. After the first start, open the console of the container, link the server to your Quven Account and create the libraries:
 
 ```sh
-/app/Quven.Local.Server account link
+quven account link
+quven library add /media
 ```
 
-Libraries are then added from the Quven application for Windows or macOS, or from [app.quven.tv](https://app.quven.tv) with Pro. The share chosen as Media appears there as `/media`.
+The first command prints an address: open it and approve the server. The second reads the names of your files, creates a library for each kind of media it recognises and starts the first scan. Libraries can also be added from the Quven application for Windows or macOS, where the share chosen as Media appears as `/media`, or from [app.quven.tv](https://app.quven.tv) with Pro.
 
 Hardware transcoding needs the Docker Compose files published on [quven.tv](https://quven.tv).
 
